@@ -1,5 +1,22 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
+// ─────────────────────────────────────────────────────────────────────────────
+// UPDATED 2026-12-01 to build 9eb5106 (lexicon v12.5-scan7). NEW VERSION — does
+// not overwrite the prior file; diff this against your saved page.tsx to confirm
+// only the intended spots changed. Changes, all fact-based:
+//   · hero stats: 46→57 capabilities, 4.9K→13K lines, 97→132-fixture suite,
+//     0.62MB binary cell → "zero third-party deps" (verified from AETHER_SBOM.json).
+//   · terminal manifest: bound_lexicon v10.2-loopmodel → v12.5-scan7-2026-11-11;
+//     lexicon_root 61a531c7 → dbcef22d; 46 → 57 capabilities; 97/97 → 132-fixture suite.
+//   · meaning section: added the self-hosted .aet certifier line.
+//   · manifests section: added the refusal-record line + roadmap refusal-report line.
+//   · added a roadmap hardware-witness / voltage-gate section (intent, not built).
+//   · "Why it's defensible": dropped the stale v10.2 / tenth-version / 4,900-line label.
+//   · footer date: 2026-10-30 → 2026-12-01.
+// DELIBERATELY UNCHANGED: the dated v10 and July bench measurements, all honesty
+// disclaimers, and the lightning hero. TODO (honesty gate): run `./x.sh regress`
+// on 9eb5106 and replace "132-fixture suite" with the real "N/132 pass" tally.
+// ─────────────────────────────────────────────────────────────────────────────
 // Standards display components, inlined so page.tsx ships without a separate
 // module to resolve. StdCite = one standard name as a green citation chip;
 // StdList = a manifest's standards string split on the middle dot into one chip each.
@@ -355,12 +372,12 @@ const TERM_LINES = [
   { t: 'cmd',      s: '$ aether examples/flagship_defense.aet' },
   { t: 'dim',      s: '    Finished `release` [optimized] in 0.6s' },
   { t: 'dim',      s: '' },
-  { t: 'dim',      s: '=== AETHER v10 CERTIFICATION MANIFEST ===' },
+  { t: 'dim',      s: '=== AETHER CERTIFICATION MANIFEST ===' },
   { t: 'dim',      s: '  source          flagship_defense.aet  (aerospace)' },
-  { t: 'dim',      s: '  bound_lexicon   v10.2-loopmodel-2026-10-24' },
-  { t: 'dim',      s: '  lexicon_root    sha256:61a531c7…' },
+  { t: 'dim',      s: '  bound_lexicon   v12.5-scan7-2026-11-11' },
+  { t: 'dim',      s: '  lexicon_root    sha256:dbcef22d…' },
   { t: 'dim',      s: '  toolchain       rustc 1.75.0' },
-  { t: 'key',      s: '  result: CERTIFIED      [profile: full · 46 capabilities]' },
+  { t: 'key',      s: '  result: CERTIFIED      [profile: full · 57 capabilities]' },
   { t: 'pass',     s: '  [✓] PQC             ML-KEM-768 approved · agility confirmed' },
   { t: 'pass',     s: '  [✓] Constant-time   process_key: no secret-dependent branches' },
   { t: 'pass',     s: '  [✓] WCET            297.6μs ≤ 500μs budget — clock-grounded' },
@@ -376,11 +393,11 @@ const TERM_LINES = [
   { t: 'dim',      s: '  ──────────────────────────────────────────' },
   { t: 'key',      s: '  attestation_token  sha256:351c58f6…' },
   { t: 'dim',      s: '' },
-  { t: 'manifest', s: '// AETHER v10.2 — BOUND-LEXICON SPINE' },
+  { t: 'manifest', s: '// AETHER — BOUND-LEXICON SPINE · lexicon v12.5-scan7' },
   { t: 'manifest', s: 'result: CERTIFIED' },
-  { t: 'manifest', s: '  bound_lexicon: v10.2-loopmodel-2026-10-24' },
-  { t: 'manifest', s: '  lexicon_root:  sha256:61a531c7…' },
-  { t: 'manifest', s: '  capabilities:  46 bound · 97/97 fixtures pass' },
+  { t: 'manifest', s: '  bound_lexicon: v12.5-scan7-2026-11-11' },
+  { t: 'manifest', s: '  lexicon_root:  sha256:dbcef22d…' },
+  { t: 'manifest', s: '  capabilities:  57 bound · 132-fixture suite' },
   { t: 'manifest', s: '  note: outside the sealed lexicon → fails to parse' },
   { t: 'manifest', s: '}' },
 ]
@@ -674,35 +691,33 @@ export default function Home() {
             property cannot be compiled. There is no runtime check. There is no advisory
             warning. The program does not compile. Uncompromising? That&rsquo;s the feature.
           </p>
-          {/* Hero stats — v10.2 bound-lexicon spine, verified 2026-10-24 [FACT]:
-              · 46   = bound capabilities (regression: "capabilities: 46").
-              · 97   = fixtures in the suite, all PASS ("fixtures: 97  suite: PASS").
-              · 4.9K = src/*.rs lines of the v10 spine (4,881, wc -l) — a lean,
-                       auditable rewrite; much smaller than v9's 20.9K across all crates.
+          {/* Hero stats — build 9eb5106, lexicon v12.5-scan7, 2026-11-14 [FACT]:
+              · 57   = bound capabilities (trees.rs registry, 57 rows).
+              · 13K  = src/*.rs lines of the spine (13,074, wc -l).
+              · 132  = regression suite size (x.sh); pass tally TO CONFIRM via ./x.sh regress.
               · sub-ms = per-op compile stays sub-millisecond every run.
-              · 0.62MB = v10.2 release binary (646,656 bytes).
-              · sealed = the bound lexicon is frozen (v10.2-loopmodel-2026-10-24,
-                         root sha256:61a531c7…); anything outside it fails to parse. */}
+              · zero = zero third-party crates (AETHER_SBOM.json).
+              · sealed = bound lexicon frozen (v12.5-scan7-2026-11-11, root sha256:dbcef22d…). */}
           <div className="hero-stats">
             <div className="stat-cell">
-              <span className="stat-num">46</span>
+              <span className="stat-num">57</span>
               <span className="stat-lbl">capabilities bound</span>
             </div>
             <div className="stat-cell">
-              <span className="stat-num">4.9K</span>
+              <span className="stat-num">13K</span>
               <span className="stat-lbl">lines of Rust</span>
             </div>
             <div className="stat-cell">
-              <span className="stat-num">97</span>
-              <span className="stat-lbl">fixtures · all pass</span>
+              <span className="stat-num">132</span>
+              <span className="stat-lbl">fixtures · suite</span>
             </div>
             <div className="stat-cell">
               <span className="stat-num">sub-ms</span>
               <span className="stat-lbl">per-op compile</span>
             </div>
             <div className="stat-cell">
-              <span className="stat-num">0.62MB</span>
-              <span className="stat-lbl">compiler binary</span>
+              <span className="stat-num">zero</span>
+              <span className="stat-lbl">third-party deps</span>
             </div>
             <div className="stat-cell">
               <span className="stat-num">sealed</span>
@@ -719,11 +734,11 @@ export default function Home() {
         <div className="terminal-wrap">
           <div className="term-header">
             <div className="term-dot td-r" /><div className="term-dot td-y" /><div className="term-dot td-g" />
-            <span className="term-title">aether v10.2 — BOUND-LEXICON SPINE</span>
+            <span className="term-title">aether — BOUND-LEXICON SPINE (lexicon v12.5-scan7)</span>
           </div>
           <div className="term-body" ref={termRef}>
             {lines.map((l, i) => (
-              <div key={i} className={cls[l.t] || 't-dim'}>{l.s || '\u00A0'}</div>
+              <div key={i} className={cls[l.t] || 't-dim'}>{l.s || ' '}</div>
             ))}
             {done && <span className="cursor" />}
           </div>
@@ -762,6 +777,8 @@ export default function Home() {
         <p className="section-sub" style={{maxWidth:'820px',marginTop:'1.2rem',fontSize:'13px',color:'#7f9099'}}>
           The name describes the enforcing, physically-grounded core. Enforcement is proven; the magnitude of the
           physical effect is being characterized on hardware and is reported, per result, as measured or single-datapoint.
+          The certifier is now itself written and checked in Aether: a self-hosted .aet decider runs as the decision of
+          record, with the original engine kept as a reversible cross-check.
         </p>
       </section>
 
@@ -835,7 +852,7 @@ export default function Home() {
               <ul style={{listStyle:'none',padding:0,margin:0}}>
                 {[
                   ['Provisional patents filed with the USPTO', ': five US provisional applications covering the core methods submitted across 2026, the latest a unifying umbrella application (Canadian filings to follow); the crown-jewel method is already demonstrated on real silicon.'],
-                  ['A working compiler', ', not a slide — and the tenth major version to get here. v10.2 is a lean ~4,900-line bound-lexicon spine, distilled from the tens of thousands of lines written across its many predecessor engines, which now serve as its test oracles.'],
+                  ['A working compiler', ', not a slide, and many major versions deep. The shipping spine is a lean bound-lexicon core of roughly 13,000 lines, distilled from the tens of thousands of lines written across its many predecessor engines, which now serve as its test oracles.'],
                   ['Honesty-first evidence trail', ': every claim ties to a dated lab log and a reproducible build — exactly what safety auditors and acquirers want to see.'],
                 ].map(([b,rest]) => (
                   <li key={b} style={{padding:'.55rem 0 .55rem 1.4rem',position:'relative',color:'#93a1a8',
@@ -936,7 +953,7 @@ export default function Home() {
       <section id="manifests" style={{maxWidth:'none'}}>
         <div className="section-eyebrow">what aether produces</div>
         <h2 className="section-title">40 certification manifest types. One compiler pass. Sub-millisecond.</h2>
-        <p className="section-sub" style={{maxWidth:'none'}}>Aether emits machine-verifiable certification manifest blocks during a single compilation — up to 21 in one program, drawn from a catalog of 40 manifest types (48 block types in total, counting three structural blocks and five nested record types). The standalone verifier (aether-verify) independently re-checks the manifest chain and attestation token — without the compiler or source code — and parses the core manifest block types individually. The output is deterministic: all 356 emitted artifacts hashed byte-identical across 20 consecutive build-and-execute passes (2026-07-10). Manifests are compile-time evidence artifacts, not third-party certifications. A manifest is emitted only when a program certifies: a program that fails a gate produces no manifest at all, so a refusal is recorded as an absence rather than as a field. Two blocks are the exception — gap_manifest records result: INCOMPLETE — gaps detected and names each unmet obligation, and timing_manifest records enforcement: none together with the reason it declined, rather than substituting an estimate.</p>
+        <p className="section-sub" style={{maxWidth:'none'}}>Aether emits machine-verifiable certification manifest blocks during a single compilation — up to 21 in one program, drawn from a catalog of 40 manifest types (48 block types in total, counting three structural blocks and five nested record types). The standalone verifier (aether-verify) independently re-checks the manifest chain and attestation token — without the compiler or source code — and parses the core manifest block types individually. The output is deterministic: all 356 emitted artifacts hashed byte-identical across 20 consecutive build-and-execute passes (2026-07-10). Manifests are compile-time evidence artifacts, not third-party certifications. A manifest is emitted only when a program certifies: a program that fails a gate produces no manifest at all, so a refusal is recorded as an absence rather than as a field. Two blocks are the exception — gap_manifest records result: INCOMPLETE — gaps detected and names each unmet obligation, and timing_manifest records enforcement: none together with the reason it declined, rather than substituting an estimate. A refusal is also written as its own record that carries no attestation token, so it can never read as a pass. Roadmap: every refusal will return a structured report that names the violated invariant, the measured value against the declared bound, and a bounded, re-verifiable corrective path; a corrective the compiler cannot itself re-check is never offered.</p>
         <div className="manifest-grid" style={{gridTemplateColumns:'repeat(8,minmax(0,1fr))',textWrap:'balance'}}>
           {MANIFESTS.map(([name, std]) => (
             <div className="manifest-card" key={name}>
@@ -997,6 +1014,28 @@ export default function Home() {
         <p className="section-sub" style={{maxWidth:'820px',marginTop:'.6rem',fontSize:'12px',color:'#7f9099',
              font:'12px/1.5 ui-monospace,Menlo,Consolas,monospace'}}>
           [2026-10-29 &middot; compiler-emitted vs gcc&nbsp;-O2 &middot; two independent boards &middot; x10, CV&nbsp;&lt;&nbsp;1%]
+        </p>
+      </section>
+
+      <hr className="divider" />
+
+      {/* ───────────── HARDWARE ROADMAP (added 2026-12-01) — INTENT, NOT BUILT ───────────── */}
+      <section id="hardware" style={{maxWidth:'980px',margin:'0 auto'}}>
+        <div className="section-eyebrow">roadmap &middot; not yet built</div>
+        <h2 className="section-title">A runtime witness for the energy it certifies.</h2>
+        <p className="section-sub" style={{maxWidth:'820px'}}>
+          The compiler proves a charge and energy budget before the binary exists. The intended next step is a
+          hardware witness that confirms that budget on silicon. It instruments every independent power domain on
+          the board (a voltage gate per domain), probes and self-tests all of them at power-up, and refuses to
+          attest if any domain is unmeasured. That is the same discipline the compiler already applies to an
+          operation it cannot price, now applied to a rail it cannot see: measure everything in the declared
+          envelope, or issue no attestation.
+        </p>
+        <p className="section-sub" style={{maxWidth:'820px',marginTop:'.8rem'}}>
+          The path is a sister board first, instrumenting an existing target without touching it, and then a
+          purpose-built hardened device with the voltage gates designed into the board and the attestation keys
+          held by the owner. This section describes intended work. It is not a shipped product, and no hardware
+          result is claimed here.
         </p>
       </section>
 
@@ -1079,7 +1118,7 @@ export default function Home() {
           <a href="/certified" style={{color:'var(--green)'}}>Certified access</a>
           <a href="/reports" style={{color:'var(--green)'}}>Reports</a>
         </span>
-          <span className="footer-copy" style={{flexBasis:'100%',textAlign:'center',fontSize:'16.5px',lineHeight:1.6,opacity:0.72}}>The very first attestation of ©Aether-Boundware, ©Beyond software. Bound to physics.     © 2026 Emilio R. Bruno  Aether-Lang.org Inc. (CBCA federal)  Kamloops, BC  Five US provisionals filed (USPTO 2026), CIPO in preparation  AI assistance (Claude/Anthropic)   Updated 2026-10-30</span>
+          <span className="footer-copy" style={{flexBasis:'100%',textAlign:'center',fontSize:'16.5px',lineHeight:1.6,opacity:0.72}}>The very first attestation of ©Aether-Boundware, ©Beyond software. Bound to physics.     © 2026 Emilio R. Bruno  Aether-Lang.org Inc. (CBCA federal)  Kamloops, BC  Five US provisionals filed (USPTO 2026), CIPO in preparation  AI assistance (Claude/Anthropic)   Updated 2026-12-01</span>
         </footer>
     </>
   )
