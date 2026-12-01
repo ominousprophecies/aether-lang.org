@@ -4,18 +4,18 @@ import { useState, useEffect, useRef } from 'react'
 // UPDATED 2026-12-01 to build 9eb5106 (lexicon v12.5-scan7). NEW VERSION — does
 // not overwrite the prior file; diff this against your saved page.tsx to confirm
 // only the intended spots changed. Changes, all fact-based:
-//   · hero stats: 46→57 capabilities, 4.9K→13K lines, 97→132-fixture suite,
+//   · hero stats: 46→57 capabilities, 4.9K→13K lines, 97→242 fixtures (all pass),
 //     0.62MB binary cell → "zero third-party deps" (verified from AETHER_SBOM.json).
 //   · terminal manifest: bound_lexicon v10.2-loopmodel → v12.5-scan7-2026-11-11;
-//     lexicon_root 61a531c7 → dbcef22d; 46 → 57 capabilities; 97/97 → 132-fixture suite.
+//     lexicon_root 61a531c7 → dbcef22d; 46 → 57 capabilities; 97/97 → 242/242 fixtures pass.
 //   · meaning section: added the self-hosted .aet certifier line.
 //   · manifests section: added the refusal-record line + roadmap refusal-report line.
 //   · added a roadmap hardware-witness / voltage-gate section (intent, not built).
 //   · "Why it's defensible": dropped the stale v10.2 / tenth-version / 4,900-line label.
 //   · footer date: 2026-10-30 → 2026-12-01.
 // DELIBERATELY UNCHANGED: the dated v10 and July bench measurements, all honesty
-// disclaimers, and the lightning hero. TODO (honesty gate): run `./x.sh regress`
-// on 9eb5106 and replace "132-fixture suite" with the real "N/132 pass" tally.
+// disclaimers, and the lightning hero. VERIFIED 2026-12-01 via `./x.sh regress`
+// on 9eb5106: 242/242 fixtures pass, 57 capabilities, suite PASS, lexicon v12.5-scan7.
 // ─────────────────────────────────────────────────────────────────────────────
 // Standards display components, inlined so page.tsx ships without a separate
 // module to resolve. StdCite = one standard name as a green citation chip;
@@ -397,7 +397,7 @@ const TERM_LINES = [
   { t: 'manifest', s: 'result: CERTIFIED' },
   { t: 'manifest', s: '  bound_lexicon: v12.5-scan7-2026-11-11' },
   { t: 'manifest', s: '  lexicon_root:  sha256:dbcef22d…' },
-  { t: 'manifest', s: '  capabilities:  57 bound · 132-fixture suite' },
+  { t: 'manifest', s: '  capabilities:  57 bound · 242/242 fixtures pass' },
   { t: 'manifest', s: '  note: outside the sealed lexicon → fails to parse' },
   { t: 'manifest', s: '}' },
 ]
@@ -694,7 +694,7 @@ export default function Home() {
           {/* Hero stats — build 9eb5106, lexicon v12.5-scan7, 2026-11-14 [FACT]:
               · 57   = bound capabilities (trees.rs registry, 57 rows).
               · 13K  = src/*.rs lines of the spine (13,074, wc -l).
-              · 132  = regression suite size (x.sh); pass tally TO CONFIRM via ./x.sh regress.
+              · 242  = fixtures, ALL PASS (./x.sh regress 2026-12-01; suite: PASS).
               · sub-ms = per-op compile stays sub-millisecond every run.
               · zero = zero third-party crates (AETHER_SBOM.json).
               · sealed = bound lexicon frozen (v12.5-scan7-2026-11-11, root sha256:dbcef22d…). */}
@@ -708,8 +708,8 @@ export default function Home() {
               <span className="stat-lbl">lines of Rust</span>
             </div>
             <div className="stat-cell">
-              <span className="stat-num">132</span>
-              <span className="stat-lbl">fixtures · suite</span>
+              <span className="stat-num">242</span>
+              <span className="stat-lbl">fixtures · all pass</span>
             </div>
             <div className="stat-cell">
               <span className="stat-num">sub-ms</span>
