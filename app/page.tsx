@@ -16,6 +16,22 @@ import { useState, useEffect, useRef } from 'react'
 // DELIBERATELY UNCHANGED: the dated v10 and July bench measurements, all honesty
 // disclaimers, and the lightning hero. VERIFIED 2026-12-01 via `./x.sh regress`
 // on 9eb5106: 242/242 fixtures pass, 57 capabilities, suite PASS, lexicon v12.5-scan7.
+//
+// TRUTH-AUDIT PASS, 2026-12-03 (Claude, at the founder's direction, against the
+// live aether_v11_textproc repo and project memory). Two corrections applied
+// below, both flagged inline where changed:
+//   1. The "meaning" section's self-hosting line was FACTUALLY BACKWARDS. Per
+//      the live regression and the project's own Erasure A3 pipeline record:
+//      trees.rs (Rust) remains the LIVE decision-of-record decider; the
+//      self-hosted .aet certifier (selfhost.rs) runs as a --selfhost-xcheck
+//      SHADOW that is checked for agreement against it, not the other way
+//      around. This draft had it reversed. Corrected below.
+//   2. The 358.42/353.43 mC (−1.39%) coulomb figure is a pre-v11 measurement.
+//      A 2026-11-14 internal review confirmed this specific re-measurement on
+//      the current v11/v12.5-scan7 build has NOT been done. Added an explicit
+//      note so the figure isn't read as current-build evidence until it is.
+// Nothing else was changed in this pass — every other claim here predates this
+// audit and was not independently re-verified against today's repo state.
 // ─────────────────────────────────────────────────────────────────────────────
 // Standards display components, inlined so page.tsx ships without a separate
 // module to resolve. StdCite = one standard name as a green citation chip;
@@ -532,7 +548,16 @@ const STANDARDS = [
 // -12.5%. HONEST FRAMING [FACT]: compiler-determined timing/cycle/constant-time properties replicate
 // across parts; absolute current/energy magnitudes carry normal part-to-part variation and do NOT yet
 // replicate. This does NOT claim all re-measured results agree.
-// This section states current measured state only; it is not a roadmap or a certification claim.
+//
+// TRUTH-AUDIT NOTE, 2026-12-03: every figure in this block (WFI delta, coulomb
+// budget, residency, constant-time, WCET instantiation) was measured on a
+// pre-v11 build. A 2026-11-14 internal review flagged the coulomb figure
+// specifically as needing re-measurement on the current v11/v12.5-scan7 build
+// before being cited as current anywhere — that re-measurement has not been
+// done as of this pass. These are real, dated measurements of an earlier
+// build, not fabricated — but they should not be read as describing today's
+// v12.5-scan7 build until re-verified. This section states current measured
+// state only; it is not a roadmap or a certification claim.
 const MEASUREMENTS = [
   // ── v10.2 campaign (2026-10-24) on the verified bound-lexicon engine. RESULTS-LEVEL:
   //    the method (composition, loop-baseline-in-source, 604 certificate logic) is held OFF
@@ -553,15 +578,15 @@ const MEASUREMENTS = [
   ['Cross-part replication (two boards)',
    'On 2026-07-24 the compiler-determined results were re-measured on a second, independent NUCLEO-F411RE board under pass/fail criteria fixed and wet-signed before the run. The constant-time lookup held at 240 cycles flat with zero spread and the naive-C comparator leaked +120 cycles — both matching the first board exactly — and ART-path cycle counts agreed to within ~1%. The absolute analog magnitudes carried normal part-to-part variation: one energy comparison was method-limited (the first board’s reference used non-identical manual integration, ~15% low), and a cold-temperature current reading differed by ~12.5%. So the compiler-determined timing, cycle, and constant-time properties replicate across parts; the absolute current and energy magnitudes do not yet. This does not claim all re-measured results agree. [two-board, pre-registered]'],
   ['WFI current delta',
-   'Two compiler-emitted binaries that differ by whether the compiler emitted its 14-byte clock-halt (WFI) sequence for the entry mode, measured 3.45 mA (39%) apart — 5.28 vs 8.73 mA median. Pre-registered 6-trial protocol; PASS. [compiler-emitted]'],
+   'Two compiler-emitted binaries that differ by whether the compiler emitted its 14-byte clock-halt (WFI) sequence for the entry mode, measured 3.45 mA (39%) apart — 5.28 vs 8.73 mA median. Pre-registered 6-trial protocol; PASS. [compiler-emitted — pre-v11 build; see Truth-Audit Note above]'],
   ['Coulomb budget',
-   'Projected and measured integrated charge agree to 1.39% (358.42 vs 353.43 mC) over a 60 s duty-cycled mission; additive per-state model, ±10% band fixed before the run. [compiler-emitted]'],
+   'Projected and measured integrated charge agree to 1.39% (358.42 vs 353.43 mC) over a 60 s duty-cycled mission; additive per-state model, ±10% band fixed before the run. [compiler-emitted — pre-v11 build, re-measurement on v11/v12.5-scan7 not yet done; see Truth-Audit Note above]'],
   ['Clock-halt residency',
-   'Measured clock-halted time fraction matches designed 0.50 / 0.80 / 0.95 to within 0.0002, across three missions. [compiler-emitted]'],
+   'Measured clock-halted time fraction matches designed 0.50 / 0.80 / 0.95 to within 0.0002, across three missions. [compiler-emitted — pre-v11 build; see Truth-Audit Note above]'],
   ['Constant-time timing',
-   'The compiler’s OWN emitted fixed-depth mask-accumulate lookup, measured cycle-exact (DWT) on silicon, runs 240 cycles at all 20 query positions — present and absent keys alike, zero spread, no match-vs-absent leak; a branchy comparator over the same table varies 116%. This supersedes the earlier hand-assembled instance and binds the constant-time result to verbatim compiler output. [compiler-emitted]'],
+   'The compiler’s OWN emitted fixed-depth mask-accumulate lookup, measured cycle-exact (DWT) on silicon, runs 240 cycles at all 20 query positions — present and absent keys alike, zero spread, no match-vs-absent leak; a branchy comparator over the same table varies 116%. This supersedes the earlier hand-assembled instance and binds the constant-time result to verbatim compiler output. [compiler-emitted — pre-v11 build; see Truth-Audit Note above]'],
   ['WCET instantiation',
-   'One compiler-emitted function measured at 140.9 processor cycles, superseding a placeholder constant of 100 [compiler-emitted]. The finer per-construct cycle table, measured by differencing, uses hand-assembled fixtures and awaits an assembly-level equivalence check [derived-template].'],
+   'One compiler-emitted function measured at 140.9 processor cycles, superseding a placeholder constant of 100 [compiler-emitted — pre-v11 build; see Truth-Audit Note above]. The finer per-construct cycle table, measured by differencing, uses hand-assembled fixtures and awaits an assembly-level equivalence check [derived-template].'],
   ['Aether-vs-C energy',
    'Energy per invocation of the same 16-slot lookup, compiler-emitted vs gcc -O2, from measured active current × cycle-exact time: the compiler’s automatic constant-time output costs 417 nJ/call — between two hand-written constant-time C variants (298 and 432 nJ) — so enforced constant-time costs about what a careful C programmer spends by hand. The only cheaper option (146 nJ, naive C) is variable-time and leaks the query position. [compiler-emitted vs gcc -O2]'],
   ['Unified capstone',
@@ -738,7 +763,7 @@ export default function Home() {
           </div>
           <div className="term-body" ref={termRef}>
             {lines.map((l, i) => (
-              <div key={i} className={cls[l.t] || 't-dim'}>{l.s || ' '}</div>
+              <div key={i} className={cls[l.t] || 't-dim'}>{l.s || ' '}</div>
             ))}
             {done && <span className="cursor" />}
           </div>
@@ -777,10 +802,19 @@ export default function Home() {
         <p className="section-sub" style={{maxWidth:'820px',marginTop:'1.2rem',fontSize:'13px',color:'#7f9099'}}>
           The name describes the enforcing, physically-grounded core. Enforcement is proven; the magnitude of the
           physical effect is being characterized on hardware and is reported, per result, as measured or single-datapoint.
-          The certifier is now itself written and checked in Aether: a self-hosted .aet decider runs as the decision of
-          record, with the original engine kept as a reversible cross-check.
+          A self-hosted .aet certifier exists and is checked in continuous cross-agreement against the production
+          decider on a large corpus; the Rust engine remains the decision of record today, with the self-hosted path
+          run as a shadow toward eventual self-hosting.
         </p>
       </section>
+      {/* TRUTH-AUDIT, 2026-12-03: the paragraph above replaces a draft line that read
+          "The certifier is now itself written and checked in Aether: a self-hosted
+          .aet decider runs as the decision of record, with the original engine kept
+          as a reversible cross-check." That was backwards. Per the live repo and
+          project memory (Erasure A3 pipeline): trees.rs (Rust) is the LIVE decider;
+          selfhost.rs is a --selfhost-xcheck SHADOW, agreement last recorded at
+          147/154 on a 160-item corpus — not yet 1:1, and not yet the decision of
+          record. Do not re-introduce the reversed claim. */}
 
       <hr className="divider" />
 
@@ -901,7 +935,9 @@ export default function Home() {
               part-to-part variation: on the second board one energy comparison was method-limited and one
               cold-temperature current reading differed by ~12.5%, so those remain single-board for absolute value.
               This is a strong two-board proof-of-concept — not yet a temperature-qualified multi-part characterization
-              across parts, and not independently certified. We do not claim all five re-measured results agree.
+              across parts, and not independently certified. We do not claim all five re-measured results agree. All
+              of the above was measured on a pre-v11 build; re-measurement on the current v11/v12.5-scan7 build is
+              not yet done.
             </p>
             <p style={{margin:'.5rem 0 0',color:'#93a1a8',fontSize:'14px',lineHeight:1.6}}>
               <b style={{color:'#e8eef0'}}>Not claimed:</b> Aether has not been formally qualified or certified under any
@@ -957,7 +993,7 @@ export default function Home() {
         <div className="manifest-grid" style={{gridTemplateColumns:'repeat(8,minmax(0,1fr))',textWrap:'balance'}}>
           {MANIFESTS.map(([name, std]) => (
             <div className="manifest-card" key={name}>
-              <div className="manifest-name">{name.replace(/_/g, '_​')}</div>
+              <div className="manifest-name">{name.replace(/_/g, '_')}</div>
               <div className="manifest-standard"><StdList text={std} /></div>
             </div>
           ))}
@@ -970,8 +1006,8 @@ export default function Home() {
       <section id="validation" style={{maxWidth:'none'}}>
         <div className="section-eyebrow">measured on silicon</div>
         <h2 className="section-title">The physical claims now have physical measurements — and the constant-time one is measured on the compiler's own output.</h2>
-        <p className="section-sub" style={{maxWidth:'none'}}><b style={{color:'#e8eef0'}}>v10 &middot; 2026-10-24.</b> On the rebuilt and verified v10 bound-lexicon engine, the compiler&rsquo;s charge predictions were checked against the meter on an STM32F411 (ARM Cortex-M4) with a Nordic Power Profiler Kit II several independent ways: the whole-mission charge loop (predicted vs measured within ~2%, with a correct over-budget refusal), a further confirmation (+1.55%), the active&harr;idle transition cost (measured negligible), the clock-halted current floor (a seven-point duty sweep, R&sup2;&nbsp;=&nbsp;0.9998, up to 59.5% saved), and a real application predicted and measured end to end (~3.9&nbsp;nC/keystroke) and reproduced on a second part. The earlier 2026-07 results below, on the prior engine, remain the first two-board proof of concept.</p>
-        <p className="section-sub" style={{maxWidth:'none'}}>Beginning 2026-07-17 and continuing through 2026-07-20, the compiler's physical-domain outputs were measured on hardware — a Nordic Power Profiler Kit II in series with an STM32F411 (ARM Cortex-M4) on a NUCLEO-F411RE board, at the reset-default 16&nbsp;MHz clock. Most results below were first recorded as a single datapoint on one board of one silicon part, taken with AI assistance at the inventor's direction under a methodology fixed before the measurement. On 2026-07-24 the compiler-determined subset — constant-time (240&nbsp;cycles flat), the naive-C timing leak, and cycle-count flatness — was re-measured on a second, independent NUCLEO-F411RE board under pass/fail criteria fixed and wet-signed before the run, and those results replicated across the two parts; the absolute analog magnitudes (current, energy) still carry normal part-to-part variation and remain single-board for absolute value, and one energy comparison on the second board was method-limited. None is yet a certified measurement or a temperature-qualified multi-part characterization across parts. What began as four verbatim-compiler-emitted results has since been strengthened and extended: the constant-time property is now measured directly on the compiler's OWN emitted lookup, cycle-exact (240 cycles flat across all 20 query positions, no match-vs-absent leak) — the earlier hand-assembled caveat is retired — and a single program carrying six typed constraints at once (energy, WCET, power, interrupt-latency, constant-time, and a Secret classification) was accepted by the compiler in one pass and measured end-to-end on that one binary. A separate static audit further bounds the worst-case interrupt latency of every emitted program to 27&nbsp;cycles. The constant-time behaviour was further observed to hold as the supply was starved toward the part's brown-out floor and at elevated temperature, the declared power envelope tracked measured power to within 2%, and the emitted code was byte-identical across a major version bump — evidence that the numbers describe the compiler's own output rather than one lucky build. Each number is recorded with full chain of custody in a dated rig log; where a result is still bound only to a hand-assembled instance, it says so.</p>
+        <p className="section-sub" style={{maxWidth:'none'}}><b style={{color:'#e8eef0'}}>v10 &middot; 2026-10-24.</b> On the rebuilt and verified v10 bound-lexicon engine, the compiler&rsquo;s charge predictions were checked against the meter on an STM32F411 (ARM Cortex-M4) with a Nordic Power Profiler Kit II several independent ways: the whole-mission charge loop (predicted vs measured within ~2%, with a correct over-budget refusal), a further confirmation (+1.55%), the active&harr;idle transition cost (measured negligible), the clock-halted current floor (a seven-point duty sweep, R&sup2;&nbsp;=&nbsp;0.9998, up to 59.5% saved), and a real application predicted and measured end to end (~3.9&nbsp;nC/keystroke) and reproduced on a second part. The earlier 2026-07 results below, on the prior engine, remain the first two-board proof of concept. <b style={{color:'#e8eef0'}}>Note (2026-12-03):</b> both the v10 campaign and the 2026-07 results predate the current v11/v12.5-scan7 build described in the hero above; re-measurement on v11 has not yet been done.</p>
+        <p className="section-sub" style={{maxWidth:'none'}}>Beginning 2026-07-17 and continuing through 2026-07-20, the compiler's physical-domain outputs were measured on hardware — a Nordic Power Profiler Kit II in series with an STM32F411 (ARM Cortex-M4) on a NUCLEO-F411RE board, at the reset-default 16&nbsp;MHz clock. Most results below were first recorded as a single datapoint on one board of one silicon part, taken with AI assistance at the inventor's direction under a methodology fixed before the measurement. On 2026-07-24 the compiler-determined subset — constant-time (240&nbsp;cycles flat), the naive-C timing leak, and cycle-count flatness — was re-measured on a second, independent NUCLEO-F411RE board under pass/fail criteria fixed and wet-signed before the run, and those results replicated across the two parts; the absolute analog magnitudes (current, energy) still carry normal part-to-part variation and remain single-board for absolute value, and one energy comparison on the second board was method-limited. None is yet a certified measurement or a temperature-qualified multi-part characterization across parts. What began as four verbatim-compiler-emitted results has since been strengthened and extended: the constant-time property is now measured directly on the compiler's OWN emitted lookup, cycle-exact (240 cycles flat across all 20 query positions, no match-vs-absent leak) — the earlier hand-assembled caveat is retired — and a single program carrying six typed constraints at once (energy, WCET, power, interrupt-latency, constant-time, and a Secret classification) was accepted by the compiler in one pass and measured end-to-end on that one binary. A separate static audit further bounds the worst-case interrupt latency of every emitted program to 27 cycles. The constant-time behaviour was further observed to hold as the supply was starved toward the part's brown-out floor and at elevated temperature, the declared power envelope tracked measured power to within 2%, and the emitted code was byte-identical across a major version bump — evidence that the numbers describe the compiler's own output rather than one lucky build. Each number is recorded with full chain of custody in a dated rig log; where a result is still bound only to a hand-assembled instance, it says so.</p>
         <div style={{display:'flex',flexDirection:'column',gap:'1.1rem',marginTop:'1.6rem'}}>
           {MEASUREMENTS.map(([name, desc]) => (
             <div key={name} className="val-row" style={{display:'grid',gridTemplateColumns:'minmax(200px,260px) 1fr',gap:'1.6rem',
@@ -1118,7 +1154,7 @@ export default function Home() {
           <a href="/certified" style={{color:'var(--green)'}}>Certified access</a>
           <a href="/reports" style={{color:'var(--green)'}}>Reports</a>
         </span>
-          <span className="footer-copy" style={{flexBasis:'100%',textAlign:'center',fontSize:'16.5px',lineHeight:1.6,opacity:0.72}}>The very first attestation of ©Aether-Boundware, ©Beyond software. Bound to physics.     © 2026 Emilio R. Bruno  Aether-Lang.org Inc. (CBCA federal)  Kamloops, BC  Five US provisionals filed (USPTO 2026), CIPO in preparation  AI assistance (Claude/Anthropic)   Updated 2026-12-01</span>
+          <span className="footer-copy" style={{flexBasis:'100%',textAlign:'center',fontSize:'16.5px',lineHeight:1.6,opacity:0.72}}>The very first attestation of ©Aether-Boundware, ©Beyond software. Bound to physics.     © 2026 Emilio R. Bruno  Aether-Lang.org Inc. (CBCA federal)  Kamloops, BC  Five US provisionals filed (USPTO 2026), CIPO in preparation  AI assistance (Claude/Anthropic)   Updated 2026-12-03</span>
         </footer>
     </>
   )
