@@ -36,7 +36,9 @@ import { useState, useEffect, useRef } from 'react'
 // UPDATE 2026-12-10: added a near-top post-quantum (PQC) section (id="post-quantum"),
 // framed as an early capability; capability-level only, no mechanism; honest-scope
 // line consistent with the HONESTY BASIS note (declaration check, not an impl proof).
-// Footer "Updated" date bumped 2026-12-03 → 2026-12-10. Nothing else changed.
+// Footer "Updated" date bumped 2026-12-03 → 2026-12-10. Also foregrounded PQC in the
+// terminal spine title and its manifest line as "post-quantum (early)" — honest tag,
+// consistent with the "in its infancy" framing. Nothing else changed.
 // ─────────────────────────────────────────────────────────────────────────────
 // Standards display components, inlined so page.tsx ships without a separate
 // module to resolve. StdCite = one standard name as a green citation chip;
@@ -414,7 +416,7 @@ const TERM_LINES = [
   { t: 'dim',      s: '  ──────────────────────────────────────────' },
   { t: 'key',      s: '  attestation_token  sha256:351c58f6…' },
   { t: 'dim',      s: '' },
-  { t: 'manifest', s: '// AETHER — BOUND-LEXICON SPINE · lexicon v12.5-scan7' },
+  { t: 'manifest', s: '// AETHER — BOUND-LEXICON SPINE · post-quantum (early) · lexicon v12.5-scan7' },
   { t: 'manifest', s: 'result: CERTIFIED' },
   { t: 'manifest', s: '  bound_lexicon: v12.5-scan7-2026-11-11' },
   { t: 'manifest', s: '  lexicon_root:  sha256:dbcef22d…' },
@@ -764,7 +766,7 @@ export default function Home() {
         <div className="terminal-wrap">
           <div className="term-header">
             <div className="term-dot td-r" /><div className="term-dot td-y" /><div className="term-dot td-g" />
-            <span className="term-title">aether — BOUND-LEXICON SPINE (lexicon v12.5-scan7)</span>
+            <span className="term-title">aether — BOUND-LEXICON SPINE · post-quantum (early) · lexicon v12.5-scan7</span>
           </div>
           <div className="term-body" ref={termRef}>
             {lines.map((l, i) => (
