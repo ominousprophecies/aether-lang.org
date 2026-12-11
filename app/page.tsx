@@ -411,7 +411,7 @@ const TERM_LINES = [
   { t: 'dim',      s: '  lexicon_root    sha256:dbcef22d…' },
   { t: 'dim',      s: '  toolchain       rustc 1.75.0' },
   { t: 'key',      s: '  result: CERTIFIED      [profile: full · 57 capabilities]' },
-  { t: 'pass',     s: '  [✓] PQC             ML-KEM-768 approved · agility confirmed' },
+  { t: 'pass',     s: '  [✓] PQC             ML-KEM-768 on approved list · agility-gated (early)' },
   { t: 'pass',     s: '  [✓] Constant-time   process_key: no secret-dependent branches' },
   { t: 'pass',     s: '  [✓] WCET            297.6μs ≤ 500μs budget — clock-grounded' },
   { t: 'pass',     s: '  [✓] RTOS            60% ≤ 75.7% [exact Liu-Layland · n=4]' },
