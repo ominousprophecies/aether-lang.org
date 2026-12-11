@@ -33,6 +33,11 @@ import { useState, useEffect, useRef } from 'react'
 // Nothing else was changed in this pass — every other claim here predates this
 // audit and was not independently re-verified against today's repo state.
 // ─────────────────────────────────────────────────────────────────────────────
+// UPDATE 2026-12-10: added a near-top post-quantum (PQC) section (id="post-quantum"),
+// framed as an early capability; capability-level only, no mechanism; honest-scope
+// line consistent with the HONESTY BASIS note (declaration check, not an impl proof).
+// Footer "Updated" date bumped 2026-12-03 → 2026-12-10. Nothing else changed.
+// ─────────────────────────────────────────────────────────────────────────────
 // Standards display components, inlined so page.tsx ships without a separate
 // module to resolve. StdCite = one standard name as a green citation chip;
 // StdList = a manifest's standards string split on the middle dot into one chip each.
@@ -770,6 +775,40 @@ export default function Home() {
         </div>
       </div>
 
+      {/* ───────────── POST-QUANTUM (early capability, added 2026-12-10) — PQC-AIMED.
+          Capability-level only, no mechanism (same disclosure rule as the rest of the
+          page). Framed as nascent; honest-scope line matches the HONESTY BASIS note:
+          the PQC check is a declaration/conformance check, NOT an implementation proof. */}
+      <section id="post-quantum" style={{maxWidth:'980px',margin:'0 auto',padding:'0 1.5rem'}}>
+        <div style={{
+          background:'linear-gradient(180deg,rgba(57,255,20,.05),transparent 55%)',
+          border:'1px solid rgba(57,255,20,.28)', borderRadius:'14px', padding:'1.3rem 1.4rem',
+        }}>
+          <div style={{display:'flex',alignItems:'center',gap:'.6rem',flexWrap:'wrap'}}>
+            <span style={{font:"700 11px/1 ui-monospace,Menlo,Consolas,monospace",letterSpacing:'.14em',
+                 textTransform:'uppercase',color:'var(--green,#39ff14)'}}>post-quantum</span>
+            <span style={{font:"700 10.5px/1 ui-monospace,Menlo,Consolas,monospace",letterSpacing:'.1em',
+                 textTransform:'uppercase',color:'#0a0f0a',background:'var(--green,#39ff14)',
+                 borderRadius:'999px',padding:'.28rem .55rem'}}>early &middot; in its infancy</span>
+          </div>
+          <h3 style={{margin:'.7rem 0 .3rem',fontSize:'19px',fontWeight:700,color:'#e8eef0'}}>
+            Built for the post-quantum transition.
+          </h3>
+          <p style={{margin:0,color:'#c7d1d4',fontSize:'14.5px',lineHeight:1.6,maxWidth:'820px'}}>
+            Aether checks a program&rsquo;s declared cryptography against the NIST post-quantum
+            standards (FIPS&nbsp;203/204/205) at compile time, refuses a build that falls below your
+            approved post-quantum floor, and emits a crypto-agility manifest, so a migration is a
+            configuration change rather than a rewrite. Aimed at the CNSA&nbsp;2.0 timeline for
+            long-lived, hard-to-patch devices.
+          </p>
+          <p style={{margin:'.7rem 0 0',color:'#ffd766',fontSize:'13px',lineHeight:1.6,maxWidth:'820px'}}>
+            <b style={{color:'#e8eef0'}}>Honest scope:</b> an early capability. It is a
+            declaration-and-conformance check and an agility gate, not a proof of the cryptographic
+            implementation, and it is not FIPS or CC certified. PQC-aimed, and still maturing.
+          </p>
+        </div>
+      </section>
+
       <hr className="divider" />
 
       {/* ───────────── WHAT AETHER STANDS FOR (backronym, project source of truth) ───────────── */}
@@ -1154,7 +1193,7 @@ export default function Home() {
           <a href="/certified" style={{color:'var(--green)'}}>Certified access</a>
           <a href="/reports" style={{color:'var(--green)'}}>Reports</a>
         </span>
-          <span className="footer-copy" style={{flexBasis:'100%',textAlign:'center',fontSize:'16.5px',lineHeight:1.6,opacity:0.72}}>The very first attestation of ©Aether-Boundware, ©Beyond software. Bound to physics.     © 2026 Emilio R. Bruno  Aether-Lang.org Inc. (CBCA federal)  Kamloops, BC  Five US provisionals filed (USPTO 2026), CIPO in preparation  AI assistance (Claude/Anthropic)   Updated 2026-12-03</span>
+          <span className="footer-copy" style={{flexBasis:'100%',textAlign:'center',fontSize:'16.5px',lineHeight:1.6,opacity:0.72}}>The very first attestation of ©Aether-Boundware, ©Beyond software. Bound to physics.     © 2026 Emilio R. Bruno  Aether-Lang.org Inc. (CBCA federal)  Kamloops, BC  Five US provisionals filed (USPTO 2026), CIPO in preparation  AI assistance (Claude/Anthropic)   Updated 2026-12-10</span>
         </footer>
     </>
   )
