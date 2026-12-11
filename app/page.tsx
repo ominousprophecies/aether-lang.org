@@ -426,7 +426,7 @@ const TERM_LINES = [
   { t: 'dim',      s: '  ──────────────────────────────────────────' },
   { t: 'key',      s: '  attestation_token  sha256:351c58f6…' },
   { t: 'dim',      s: '' },
-  { t: 'manifest', s: '// AETHER — BOUND-LEXICON SPINE · post-quantum (early) · lexicon v12.5-scan7' },
+  { t: 'manifest', s: '// AETHER — BOUND-LEXICON SPINE · PQC (early) · lexicon v12.5-scan7' },
   { t: 'manifest', s: 'result: CERTIFIED' },
   { t: 'manifest', s: '  bound_lexicon: v12.5-scan7-2026-11-11' },
   { t: 'manifest', s: '  lexicon_root:  sha256:dbcef22d…' },
@@ -776,7 +776,7 @@ export default function Home() {
         <div className="terminal-wrap">
           <div className="term-header">
             <div className="term-dot td-r" /><div className="term-dot td-y" /><div className="term-dot td-g" />
-            <span className="term-title">aether — BOUND-LEXICON SPINE · post-quantum (early) · lexicon v12.5-scan7</span>
+            <span className="term-title">aether — BOUND-LEXICON SPINE · PQC (early) · lexicon v12.5-scan7</span>
           </div>
           <div className="term-body" ref={termRef}>
             {lines.map((l, i) => (
@@ -798,18 +798,18 @@ export default function Home() {
         }}>
           <div style={{display:'flex',alignItems:'center',gap:'.6rem',flexWrap:'wrap'}}>
             <span style={{font:"700 11px/1 ui-monospace,Menlo,Consolas,monospace",letterSpacing:'.14em',
-                 textTransform:'uppercase',color:'var(--green,#39ff14)'}}>post-quantum</span>
+                 textTransform:'uppercase',color:'var(--green,#39ff14)'}}>PQC</span>
             <span style={{font:"700 10.5px/1 ui-monospace,Menlo,Consolas,monospace",letterSpacing:'.1em',
                  textTransform:'uppercase',color:'#0a0f0a',background:'var(--green,#39ff14)',
                  borderRadius:'999px',padding:'.28rem .55rem'}}>early &middot; in its infancy</span>
           </div>
           <h3 style={{margin:'.7rem 0 .3rem',fontSize:'19px',fontWeight:700,color:'#e8eef0'}}>
-            Built for the post-quantum transition.
+            Built for the PQC transition.
           </h3>
           <p style={{margin:0,color:'#c7d1d4',fontSize:'14.5px',lineHeight:1.6,maxWidth:'820px'}}>
-            Aether checks a program&rsquo;s declared cryptography against the NIST post-quantum
+            Aether checks a program&rsquo;s declared cryptography against the NIST post-quantum cryptography (PQC)
             standards (FIPS&nbsp;203/204/205) at compile time, refuses a build that falls below your
-            approved post-quantum floor, and emits a crypto-agility manifest, so a migration is a
+            approved PQC floor, and emits a crypto-agility manifest, so a migration is a
             configuration change rather than a rewrite. Aimed at the CNSA&nbsp;2.0 timeline for
             long-lived, hard-to-patch devices.
           </p>
