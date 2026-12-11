@@ -38,7 +38,17 @@ import { useState, useEffect, useRef } from 'react'
 // line consistent with the HONESTY BASIS note (declaration check, not an impl proof).
 // Footer "Updated" date bumped 2026-12-03 → 2026-12-10. Also foregrounded PQC in the
 // terminal spine title and its manifest line as "post-quantum (early)" — honest tag,
-// consistent with the "in its infancy" framing. Nothing else changed.
+// consistent with the "in its infancy" framing.
+//
+// UPDATE 2026-12-10 (v14 numbers): fixtures 242 → 247 to match the current build,
+// aether_v14 (commit b10cf5a, 2026-12-09). Verified via regression on 2026-12-10:
+// 57 capabilities, 247/247 fixtures PASS, bound_lexicon v12.5-scan7-2026-11-11,
+// lexicon_root sha256:dbcef22d… — byte-identical to the prior build. The lexicon,
+// root, and capability set are UNCHANGED in v14; only the fixture count grew by 5.
+// Counts were read on cargo 1.97 (the pinned rustc 1.75.0 could not be fetched in the
+// build environment); the toolchain does not affect the fixture/capability counts,
+// the lexicon version, or the root, and the root matched exactly. The rustc 1.75.0
+// reproducible byte-seal for v14 is NOT yet re-run. Nothing else changed.
 // ─────────────────────────────────────────────────────────────────────────────
 // Standards display components, inlined so page.tsx ships without a separate
 // module to resolve. StdCite = one standard name as a green citation chip;
@@ -420,7 +430,7 @@ const TERM_LINES = [
   { t: 'manifest', s: 'result: CERTIFIED' },
   { t: 'manifest', s: '  bound_lexicon: v12.5-scan7-2026-11-11' },
   { t: 'manifest', s: '  lexicon_root:  sha256:dbcef22d…' },
-  { t: 'manifest', s: '  capabilities:  57 bound · 242/242 fixtures pass' },
+  { t: 'manifest', s: '  capabilities:  57 bound · 247/247 fixtures pass' },
   { t: 'manifest', s: '  note: outside the sealed lexicon → fails to parse' },
   { t: 'manifest', s: '}' },
 ]
@@ -726,7 +736,7 @@ export default function Home() {
           {/* Hero stats — build 9eb5106, lexicon v12.5-scan7, 2026-11-14 [FACT]:
               · 57   = bound capabilities (trees.rs registry, 57 rows).
               · 13K  = src/*.rs lines of the spine (13,074, wc -l).
-              · 242  = fixtures, ALL PASS (./x.sh regress 2026-12-01; suite: PASS).
+              · 247  = fixtures, ALL PASS (aether_v14 b10cf5a regression 2026-12-10; counts read on cargo 1.97, 1.75.0 reproducible seal pending; suite: PASS).
               · sub-ms = per-op compile stays sub-millisecond every run.
               · zero = zero third-party crates (AETHER_SBOM.json).
               · sealed = bound lexicon frozen (v12.5-scan7-2026-11-11, root sha256:dbcef22d…). */}
@@ -740,7 +750,7 @@ export default function Home() {
               <span className="stat-lbl">lines of Rust</span>
             </div>
             <div className="stat-cell">
-              <span className="stat-num">242</span>
+              <span className="stat-num">247</span>
               <span className="stat-lbl">fixtures · all pass</span>
             </div>
             <div className="stat-cell">
