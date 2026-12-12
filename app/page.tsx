@@ -1169,7 +1169,7 @@ export default function Home() {
           }}
         >
           <p style={{ marginBottom: '1.25rem' }}>
-            Aether-Lang.org Inc. exists to raise the bar for what &ldquo;verified&rdquo; means in embedded safety-critical Aether-Boundware.
+            Aether-Lang.org Inc. exists to raise the bar for what &ldquo;verified&rdquo; means in embedded safety-critical Aether-solidware.
             We build compile-time certification tools that structurally prove correctness before code is deployed &mdash;
             producing machine-verifiable evidence of every safety, security, and reliability invariant a system depends on.
           </p>
@@ -1205,7 +1205,7 @@ export default function Home() {
           <a href="/certified" style={{color:'var(--green)'}}>Certified access</a>
           <a href="/reports" style={{color:'var(--green)'}}>Reports</a>
         </span>
-          <span className="footer-copy" style={{flexBasis:'100%',textAlign:'center',fontSize:'14px',lineHeight:1.6,opacity:0.72}}>The very first attestation of©Aether-Boundware,©Beyond software.Bound to physics.©2026 Emilio R.Bruno Aether-Lang.org Inc.(CBCA federal)Kamloops,BC 5 provisionals(USPTO Aug2026),CIPO in preparation-AI assistance(Claude/Anthropic)Updated 2026-12-10</span>
+          <span className="footer-copy" style={{flexBasis:'100%',textAlign:'center',fontSize:'14px',lineHeight:1.6,opacity:0.72}}>The very first attestation of ©Aether-solidware,©Beyond software.Bound to physics.©2026 Emilio R.Bruno Aether-Lang.org Inc.(CBCA federal)Kamloops,BC 5 provisionals(USPTO Aug2026),CIPO in preparation-AI assistance(Claude/Anthropic)Updated 2026-12-12</span>
         </footer>
     </>
   )
