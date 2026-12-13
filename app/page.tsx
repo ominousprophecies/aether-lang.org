@@ -909,7 +909,7 @@ export default function Home() {
             Plenty of tools claim to make software safer. What sets this apart: we took the compiler&rsquo;s own
             output, ran it on a real microcontroller (the kind inside a car or a drone), and measured the
             physical behaviour with lab instruments. The predictions the compiler made <b>up front</b> matched
-            what the hardware actually did. This is the birth of Aether-Boundware: software bound to a sealed lexicon and to the physics of the chip.
+            what the hardware actually did. This is the birth of Aether-Factware: software bound to a sealed lexicon and to the physics of the chip.
           </p>
 
           {/* PROOF — plain english + technical figure underneath */}
