@@ -39,7 +39,10 @@ import { useState, useEffect, useRef } from 'react'
 // Footer "Updated" date bumped 2026-12-03 → 2026-12-10. Also foregrounded PQC in the
 // terminal spine title and its manifest line as "post-quantum (early)" — honest tag,
 // consistent with the "in its infancy" framing.
-//
+// UPDATE 2026-12-20 The identification of quantum cryptography,
+// ™Quantography/™Quantigraphy,
+// Definition;the addition of layers or variants to the arithmetic based Cryptography.
+// _____________________________________________________________________________
 // UPDATE 2026-12-10 (v14 numbers): fixtures 242 → 247 to match the current build,
 // aether_v14 (commit b10cf5a, 2026-12-09). Verified via regression on 2026-12-10:
 // 57 capabilities, 247/247 fixtures PASS, bound_lexicon v12.5-scan7-2026-11-11,
