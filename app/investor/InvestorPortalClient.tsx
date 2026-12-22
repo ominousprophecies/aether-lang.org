@@ -85,9 +85,9 @@ export default function InvestorPortalClient({ user }: { user: any }) {
       <nav style={{ position:'sticky', top:0, zIndex:100, padding:'1rem 2rem', display:'flex', alignItems:'center', justifyContent:'space-between', borderBottom:'0.5px solid rgba(255,204,51,.2)', background:'rgba(5,4,6,.96)', backdropFilter:'blur(12px)' }}>
         <span style={{ fontFamily:'Cinzel Decorative, serif', fontSize:'16px', color:gold }}>AE AETHER, INVESTOR BRIEF</span>
         <div style={{ display:'flex', alignItems:'center', gap:'1.5rem' }}>
-          <span style={{ fontSize:'10px', padding:'.3rem .8rem', border:'0.5px solid rgba(255,204,51,.4)', color:gold, letterSpacing:'.1em', textTransform:'uppercase' }}>CONFIDENTIAL, UNDER NDA</span>
-          <span style={{ fontSize:'12px', color:muted }}>{user?.email}</span>
-          <button onClick={signOut} style={{ fontSize:'11px', letterSpacing:'.08em', textTransform:'uppercase', color:muted, background:'none', border:'none', fontFamily:'Space Mono, monospace', cursor:'pointer' }}>[ exit ]</button>
+          <span style={{ fontSize:'10px', padding:'.3rem .8rem', border:'0.5px solid rgba(255,204,51,.4)', color:gold, letterSpacing:'.1em', textTransform:'uppercase' }}>PRE-SEED, DEEP TECH</span>
+          {user && <span style={{ fontSize:'12px', color:muted }}>{user.email}</span>}
+          {user && <button onClick={signOut} style={{ fontSize:'11px', letterSpacing:'.08em', textTransform:'uppercase', color:muted, background:'none', border:'none', fontFamily:'Space Mono, monospace', cursor:'pointer' }}>[ exit ]</button>}
         </div>
       </nav>
 
@@ -103,7 +103,7 @@ export default function InvestorPortalClient({ user }: { user: any }) {
             Aether is a compile-time certification compiler for safety-critical embedded firmware. It enforces limits on timing, memory, security, and electrical charge at compile time, refuses to emit a binary that breaks them, and produces a re-verifiable certification manifest. Targets ARM Cortex-M4 and RISC-V.
           </p>
           <div style={{ padding:'1rem 1.5rem', border:'0.5px solid rgba(255,170,0,.3)', borderLeft:'3px solid #ffaa00', background:'rgba(255,170,0,.04)', fontSize:'12px', color:muted, lineHeight:'1.7' }}>
-            <strong style={{ color:paper }}>Confidentiality.</strong> Provided under NDA for investment evaluation only. Five US provisional applications are on file; further candidate areas are pre-filing and are described here at a high level only. Do not reproduce or circulate without written authorisation from Emilio R. Bruno, sole inventor and CEO, Aether-Lang.org Inc.
+            <strong style={{ color:paper }}>Note.</strong> Five US provisional applications are on file. Further candidate areas are pre-filing and are described here at a high level only. Full detail is shared under NDA. Emilio R. Bruno, sole inventor and CEO, Aether-Lang.org Inc.
           </div>
         </div>
 
@@ -239,7 +239,7 @@ export default function InvestorPortalClient({ user }: { user: any }) {
 
         <div style={{ marginTop:'2rem', fontSize:'10px', color:muted, textAlign:'center', lineHeight:'1.8' }}>
           Aether-Lang.org Inc. (CBCA federal), Kamloops, BC, Canada.<br/>
-          Five US provisionals on file, further areas pre-filing. Confidential, under NDA. AI assistance (Claude, Anthropic) disclosed.
+          Five US provisionals on file, further areas pre-filing. AI assistance (Claude, Anthropic) disclosed.
         </div>
 
       </div>
